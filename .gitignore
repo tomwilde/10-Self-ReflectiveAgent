@@ -1,0 +1,11 @@
+AGENTS.md
+ai-readme.md
+objective.md
+skills/
+__pycache__/
+.env
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+

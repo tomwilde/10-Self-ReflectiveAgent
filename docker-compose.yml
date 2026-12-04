@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    profiles: [app]
+    ports:
+      - "8501:8501"
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    restart: unless-stopped
+
+  debug:
+    build: .
+    profiles: [debug]
+    ports:
+      - "8501:8501"
+      - "5678:5678"
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    volumes:
+      - ./app.py:/app/app.py
+      - ./src:/app/src
+    command: >-
+      sh -c "pip install --no-cache-dir debugpy &&
+      .venv/bin/python -m debugpy --listen 0.0.0.0:5678
+      -m streamlit run app.py --server.address=0.0.0.0 --server.port=8501"
